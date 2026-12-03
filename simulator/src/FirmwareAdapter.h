@@ -14,6 +14,7 @@
 #include "ActiveDiscovery.h"
 #include "DiscoveryReply.h"
 #define ENV_INCLUDE_GPS 1
+#define MESHIS_MESHCORE_119 1
 #define UI_SENSORS_PAGE 0
 #define UI_DISCOVER_SCREEN 1
 #define UI_NO_HIBERNATE 1
@@ -25,11 +26,18 @@
 #endif
 #define AUTO_OFF_MILLIS 15000
 #define BOOT_SCREEN_MILLIS 3000
-#if defined(MESHIS_V2)
-#define FIRMWARE_VERSION "v0.2.0-alpha-sim"
+#if defined(MESHIS_HELTEC_PRG)
+#define FIRMWARE_VERSION "v0.2.0-heltec-dev5"
+#elif defined(MESHIS_V2) && defined(LU_ALERT_BRANDING)
+#define FIRMWARE_VERSION "v0.2.0-lu-alert-rc9"
+#elif defined(MESHIS_V2)
+#define FIRMWARE_VERSION "v0.2.0-alpha-rc9"
 #else
 #define FIRMWARE_VERSION "v0.1.0-alpha-sim"
 #endif
+// Candidate upstream reference only: radio/GPS/storage are mocked in this adapter.
+#define MESHIS_SIM_UPSTREAM_TAG "companion-v1.19.0"
+#define MESHIS_SIM_UPSTREAM_COMMIT "a2921870ce519bc05db29e1a8aa6d717ba19624c"
 #define FIRMWARE_BUILD_DATE "SIMULATION"
 #define PRESS_LABEL "press Enter"
 #define UI_RECENT_LIST_SIZE 4
@@ -54,7 +62,7 @@ struct NodePrefs {char node_name[32]="DEMO NODE";uint8_t meshis_timezone=0,meshi
 uint8_t meshis_pet=MESHIS_DEFAULT_PET;
 #endif
 meshis::PinRecord meshis_screen_pin;
-float freq=0.0f,bw=0.0f;int tx_power_dbm=0;
+float freq=0.0f,bw=0.0f;int tx_power_dbm=0;uint8_t ui_gps_action=0;
 NodePrefs(){
 #if defined(MESHIS_V2)
 meshis_timezone=1;
@@ -64,8 +72,12 @@ struct ContactInfo {char name[32]="DEMO NODE B";};
 struct AdvertPath {uint8_t pubkey_prefix[7]={};uint8_t path_len=0;char name[32]={};uint32_t recv_timestamp=0;uint8_t path[64]={};};
 struct DiscoveredNode {float snr_in=0,snr_out=0;uint8_t pubkey_prefix[9]={},type=0;char name[32]={};};
 struct LocationProvider {
-  bool fix=false;long course=-1,speed=-1;uint32_t sample=0;
-  bool isValid()const{return fix;}int satellitesCount()const{return fix?8:0;}int getLatitude()const{return 0;}int getLongitude()const{return 0;}int getAltitude()const{return 0;}
+  bool fix=false,enabled=true;long course=-1,speed=-1;uint32_t sample=0;
+  bool isValid()const{return fix;}bool hasValidFix()const{return fix;}
+  bool isHardwareEnabled()const{return true;}bool hasHardwareEnableState()const{return false;}
+  bool isActive()const{return enabled;}uint32_t getGpsPeriod()const{return 0;}
+  uint32_t getLastFixAge()const{return fix?uint32_t(simMillis-sample)/1000:UINT32_MAX;}
+  long satellitesCount()const{return fix?8:0;}int getLatitude()const{return 0;}int getLongitude()const{return 0;}int getAltitude()const{return 0;}
   bool groundMotion(long& c,long& s,uint32_t& age){c=course;s=speed;age=simMillis-sample;return fix && course>=0;}
 };
 struct CayenneLPP {explicit CayenneLPP(int){}void reset(){}void addVoltage(int,float){}const uint8_t* getBuffer()const{return nullptr;}int getSize()const{return 0;}};
@@ -143,7 +155,8 @@ public:
   bool hasConnection()const{return connected;}bool isBluetoothEnabled()const{return enabled;}
   void enableBluetooth(){enabled=true;}void disableBluetooth(){enabled=false;connected=false;}
   bool isBuzzerQuiet()const{return quiet;}bool getGPSState()const{return gps;}
-  void toggleGPS(){gps=!gps;}void toggleBuzzer(){quiet=!quiet;}bool isButtonPressed()const{return false;}
+  void toggleGPS(){gps=!gps;sensors.gps.enabled=gps;}void triggerGPS(){gps=true;sensors.gps.enabled=true;}void toggleBuzzer(){quiet=!quiet;}bool isButtonPressed()const{return false;}
+  bool sendAdvert(){if(meshis::keyLock().blocks())return false;++the_mesh.sends;return true;}
   void shutdown(){}void notify(UIEventType){}
   void gotoHomeScreen(){goHome=true;}
   void showAlert(const char* s,int ms){snprintf(alert,sizeof(alert),"%s",s);alertExpiry=simMillis+ms;}

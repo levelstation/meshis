@@ -6,5 +6,5 @@
   "pin_value_exports": false,
   "device_access": false,
   "fixed_wasm_heap": 16777216,
-  "wasm_sha256": "9eda180df235a6ee3b29ebd8e478388148f8628e4a0cbb0888bab7359e74e685"
+  "wasm_sha256": "08a2ab8497b2b3d3d2fb106283ace88c19165a347420b55cbd8a8cc494ff2943"
 }

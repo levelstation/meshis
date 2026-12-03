@@ -1,8 +1,8 @@
-import {bindConsoleLayout} from '../console-layout.mjs?v=console-v2';
-import createSimulator from './wasm/core.mjs?v=screen-pin-20261126-v1';
-import {bindRadioDemo} from '../radio-demo.mjs?v=discovery-v1';
+import {bindConsoleLayout} from '../console-layout.mjs?v=meshcore-119-20261203-v1';
+import createSimulator from './wasm/core.mjs?v=meshcore-119-20261203-v1';
+import {bindRadioDemo} from '../radio-demo.mjs?v=meshcore-119-20261203-v1';
 let radioUi=null,displayLayout;
-import {bindPrg} from './prg-input.mjs';
+import {bindPrg} from './prg-input.mjs?v=meshcore-119-20261203-v1';
 const $=id=>document.getElementById(id),canvas=$('oled'),viewport=$('viewport'),ctx=canvas.getContext('2d',{alpha:false});
 const source=document.createElement('canvas');source.width=128;source.height=64;const sourceCtx=source.getContext('2d',{alpha:false}),pixels=sourceCtx.createImageData(128,64);
 let core=null,lastTick=performance.now(),lastPaint=0,zoom=1,input;
@@ -24,7 +24,7 @@ for(const id of ['zoom','grid'])$(id).addEventListener('change',fit);$('pause').
 for(const [id,epoch] of [['winter',1767225600],['summer',1782864000]])$(id).addEventListener('click',()=>{step();core._sim_set_utc(epoch);paint();});
 window.addEventListener('keydown',event=>{if(!core||event.repeat||event.ctrlKey||event.metaKey||event.altKey||/INPUT|SELECT|TEXTAREA/.test(event.target?.tagName||''))return;if(event.key.toLowerCase()==='r'){event.preventDefault();$('reset').click();}});
 displayLayout=bindConsoleLayout({workspace:document.querySelector('.workspace'),viewport,canvas,controls:document.querySelector('.controls'),maxZoom:()=>Number($('zoom').value)||12,onFit:size=>{zoom=size.zoom;$('fit').textContent=`128 × 64 · 1 Bit · 1024 Byte · ${zoom}× · vollständiger Framebuffer`;paint();}});
-try{core=await createSimulator({printErr:message=>console.error(message),locateFile:file=>new URL('./wasm/'+file+'?v=screen-pin-20261126-v1',import.meta.url).href});core._sim_init();radioUi=bindRadioDemo({core,element:$,step,paint,initialDemo:new URLSearchParams(location.search).get('demo')||''});if(core._sim_input_profile()!==1)throw Error('Wrong input profile');core._sim_set_utc(Math.floor(Date.now()/1000));core._sim_splash();
+try{core=await createSimulator({printErr:message=>console.error(message),locateFile:file=>new URL('./wasm/'+file+'?v=meshcore-119-20261203-v1',import.meta.url).href});core._sim_init();radioUi=bindRadioDemo({core,element:$,step,paint,initialDemo:new URLSearchParams(location.search).get('demo')||''});if(core._sim_input_profile()!==1)throw Error('Wrong input profile');core._sim_set_utc(Math.floor(Date.now()/1000));core._sim_splash();
  for(let n=0;n<core._sim_page_count();n++)$('page').add(new Option(core.UTF8ToString(core._sim_page_name(n)),String(n)));
  for(let n=0;n<core._sim_pet_count();n++)$('pet').add(new Option(core.UTF8ToString(core._sim_pet_name(n)),String(n)));$('pet-label').hidden=core._sim_pet_count()===0;
  for(let n=0;n<core._sim_event_count();n++)$('event').add(new Option(core.UTF8ToString(core._sim_event_name(n)).replace(/ \(SIM\)$/,'')+' (SIM)',String(n)));

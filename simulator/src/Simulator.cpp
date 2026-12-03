@@ -371,7 +371,16 @@ void Simulator::showReceivedPreview(const char* sender,const char* text){
  if(!locked()){resetTextReading();impl_->current=&impl_->preview;}
  render();
 }
-void Simulator::setSimRecentName(const char* name){snprintf(the_mesh.recentName,sizeof(the_mesh.recentName),"%s",name?name:"");resetTextReading();render();}
+void Simulator::setSimRecentName(const char* name){
+  snprintf(the_mesh.recentName,sizeof(the_mesh.recentName),"%s",name?name:"");
+#if defined(MESHIS_MESHCORE_119)
+  // Synthetic contact observed 42 seconds ago, delivered through the real UI cache API.
+  ContactInfo contact;snprintf(contact.name,sizeof(contact.name),"%s",the_mesh.recentName);
+  const uint32_t currentUtc=rtc_clock.getCurrentTime();rtc_clock.set(currentUtc-42);
+  impl_->home.addToRecents(contact);rtc_clock.set(currentUtc);
+#endif
+  resetTextReading();render();
+}
 void Simulator::setSimContactName(unsigned index,const char* name){
 #if defined(MESHIS_V2)
  if(index<2)snprintf(messageMesh.contactNames[index],32,"%s",name?name:"");

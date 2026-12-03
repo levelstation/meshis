@@ -1,5 +1,13 @@
 {
-  "version": "v0.2.0-alpha-rc8",
+  "version": "v0.2.0-alpha-rc9",
+  "status": "CANDIDATE",
+  "meshcore_upstream": {
+    "tag": "companion-v1.19.0",
+    "commit": "a2921870ce519bc05db29e1a8aa6d717ba19624c"
+  },
+  "upstream_runtime_compiled": false,
+  "simulation_boundary": "Shared custom UI/state machines; mocked radio, GPS and storage. Real MeshCore firmware builds are checked separately.",
+  "hardware_flashed": false,
   "format": "Shared C++ simulator compiled to WebAssembly",
   "compiler": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 7.0.1 (ac0578743420bcbe9a4f77d0b6599c25f8d43702)",
   "framebuffer_bytes": 1024,
@@ -18,8 +26,8 @@
   "live_radio": true,
   "hardware_tests": "UNTESTED for new Wio build",
   "files": {
-    "core.mjs": "bb15256d193775afec8dc5380fd57cc912a491ce6920bbef9f54becb3dc99b19",
-    "core.wasm": "6226ca253e4eff03f74832834659360a917605b8e18c95b2a037a07c7eecdb88"
+    "core.mjs": "31c352997fc1c78d2252ca99af33c6d03b6f852636aaa5837299af7e15a7caeb",
+    "core.wasm": "7d99432fbc7506c6887c2f55f6013a2ac642197eac814fb2279bd89b283cd186"
   },
   "shared_sources": {
     "firmware/core/TextMarquee.h": "183a1e6f39e9cfc49fbd03d6817a74beb221f30464707323894f24de368bc78f",
@@ -30,9 +38,10 @@
     "simulator/web/Bridge.cpp": "1f9f40b3eddb6df8fa46b92147e0b8706f5b97959d6bf8c2ddd724abd514f328",
     "firmware/ui/TxProfile.h": "bfa4101acbd1ad5b47197dc75e224ac63b08588b0ae9b0e764132a645265a576",
     "firmware/ui/MeshiSprites.h": "d16434fc9d62257c8e0b254b9b9768a0434b4fa1853e62818e5eca72bc904abb",
-    "simulator/src/Simulator.cpp": "45be6614e55765f1fe465aacd5175c2ee44e3b24b7577fbd23fed8459ecbbcf4",
-    "simulator/src/FirmwareAdapter.h": "54fc50f69cc469834df5eef1c5a76307845c399af036009c14b3555b855ec9bb",
-    "firmware/ui/FirmwareScreens.h": "da9e76ed5fca12011da5294f9481d63f1490d7fd1f7ec132919423e55658ada9",
+    "simulator/src/Simulator.cpp": "f021bc12e0d5116fce360738730ae778a19804485dcbbdc153ddfb626f314e8d",
+    "simulator/src/Simulator.h": "464d097e1a3ce165713cc065ca7db6b652d822ed9516672477256e223e914380",
+    "simulator/src/FirmwareAdapter.h": "3335a66348d6059f4be8ece14982bf9aaecbcb85af402747804c3b949ddcf22e",
+    "firmware/ui/FirmwareScreens.h": "7a502b31acf15ac67a4bb8cf2ee68435f9a9cf3f0840bbd47b91368b17a116cf",
     "firmware/ui/QuickTx.h": "f04497c7dda37697dd41e27d958c8443eddca767533f242ca5494f03f0be13dc",
     "firmware/ui/MenuActions.h": "962e9fa6a4037136f7aa9b8af3917041a4de7c841379c32572c475e5552b480f",
     "firmware/core/RuntimeTelemetry.h": "b12fd313b0351ef73a30cd2a383ea34eec527ab4da596b663547d25c07e2c10f",
@@ -41,8 +50,7 @@
     "firmware/ui/OledText.h": "11d187a5bcdbc79372d8247da133c4ebc0692b25c754685ae30837e5e29fd4c2",
     "firmware/core/KeyLock.h": "8e82cca6f3f342e6391cbc9b623c8cb198783b38d65ac45071e464c74b8e73de",
     "firmware/ui/LockRenderer.h": "07a0ee1bebadfff8bb079e5cc593e83c470b96ade394111a2c959b319996ee0d",
-    "firmware/display/FramebufferDisplay.h": "dfbbaed260e8daec23e7708e9883c04c487cae7da8a1d6cbe9dc26606c1bf960",
-    "simulator/src/Simulator.h": "464d097e1a3ce165713cc065ca7db6b652d822ed9516672477256e223e914380"
+    "firmware/display/FramebufferDisplay.h": "dfbbaed260e8daec23e7708e9883c04c487cae7da8a1d6cbe9dc26606c1bf960"
   },
   "hardware_boundary_sources": {
     "firmware/core/MeshCoreDiscovery.h": "3b31865fb6d277dfba9c6773d6ea624ee393c7dd998293237300e98ee98fbc5a",
@@ -56,7 +64,7 @@
     "pin_value_exports": false,
     "device_access": false,
     "fixed_wasm_heap": 16777216,
-    "wasm_sha256": "6226ca253e4eff03f74832834659360a917605b8e18c95b2a037a07c7eecdb88"
+    "wasm_sha256": "7d99432fbc7506c6887c2f55f6013a2ac642197eac814fb2279bd89b283cd186"
   },
   "text_scroll_tests": {
     "result": "PASS",
@@ -78,13 +86,8 @@
     ],
     "device_access": false,
     "hardware_flashed": false,
-    "wasm_sha256": "6226ca253e4eff03f74832834659360a917605b8e18c95b2a037a07c7eecdb88"
+    "wasm_sha256": "7d99432fbc7506c6887c2f55f6013a2ac642197eac814fb2279bd89b283cd186"
   },
-  "presentation_assets": {
-    "index.html": "f908916a276a70927a45cff10aa1d2434dcc37114f0a5c3396f3857d831e925f",
-    "simulator.mjs": "e547e9061ef71b76b21400ac301616acbc85d357a546ca0208a9325c280ac6b4",
-    "simulator.css": "b000b6038315637f382a0c90d6198a415db4775574356697764bb03a06b0dccb"
-  },
-  "demo_query": "?demo=scroll",
-  "heltec_assets": "unchanged from existing PIN dev4 preview"
+  "web_cache_token": "meshcore-119-20261203-v1",
+  "source_archive": "/downloads/meshcore-1.19/Meshis-MeshCore-1.19-RC9-dev5-Source.zip"
 }

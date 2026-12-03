@@ -1,6 +1,13 @@
 {
-  "version": "0.2.0-heltec-dev4",
+  "version": "v0.2.0-heltec-dev5",
   "status": "PREVIEW",
+  "meshcore_upstream": {
+    "tag": "companion-v1.19.0",
+    "commit": "a2921870ce519bc05db29e1a8aa6d717ba19624c"
+  },
+  "upstream_runtime_compiled": false,
+  "simulation_boundary": "Shared custom UI/state machines; mocked radio, GPS and storage. Real MeshCore firmware builds are checked separately.",
+  "hardware_flashed": false,
   "input": "raw PRG levels; gestures resolved by shared C++ PrgInput",
   "format": "Shared C++ simulator compiled to WebAssembly",
   "framebuffer_bytes": 1024,
@@ -16,8 +23,8 @@
   "physical_revision": "UNKNOWN",
   "bootloader_compatibility": "UNKNOWN",
   "files": {
-    "core.mjs": "99affe4dd2797858696b1f47bc49f04505302ae389415854cfb81afea652aaed",
-    "core.wasm": "9eda180df235a6ee3b29ebd8e478388148f8628e4a0cbb0888bab7359e74e685"
+    "core.mjs": "5232a381e46e190dc69f60def9631178ea8bb052d6dba0c1f122c6fc46530734",
+    "core.wasm": "08a2ab8497b2b3d3d2fb106283ace88c19165a347420b55cbd8a8cc494ff2943"
   },
   "source_bundle_headers": {
     "firmware/core/ActiveDiscovery.h": "d66c907a7eed47ecc1c4083e656d2c134442a1c210e9966a7676863721081820",
@@ -28,10 +35,12 @@
     "firmware/core/MeshCoreDiscovery.h": "3b31865fb6d277dfba9c6773d6ea624ee393c7dd998293237300e98ee98fbc5a",
     "firmware/core/Meshis.h": "04781a23af72d583752028567c315653cafeffdd77390257c049f09682d41eef",
     "firmware/core/PrgInput.h": "5c4ef08927adf1f9f803cc0b2ae77af0b5bfe4b45ffe6a58dc06b16493b06114",
-    "firmware/core/RuntimeTelemetry.h": "c3466d44d702b4d997e0a816ee15e4018797f1733e88ce3868c40cfb33227720",
+    "firmware/core/RuntimeTelemetry.h": "b12fd313b0351ef73a30cd2a383ea34eec527ab4da596b663547d25c07e2c10f",
     "firmware/core/ScreenPin.h": "56482a38c9237e267bf68bc5c2f74259ffb6008ca99f6f63d834deabfb0acddb",
+    "firmware/core/TextMarquee.h": "183a1e6f39e9cfc49fbd03d6817a74beb221f30464707323894f24de368bc78f",
+    "firmware/core/TextReadSession.h": "e12ea91277acd0fcf02fc0b2fd10ea020f30aeb57d50e57765bd44eee0109711",
     "firmware/ui/Branding.h": "f30f81f0fe820cad46e9ee6f6d0fa6cbd847fa6cc3ee76aebf0218127fa7d617",
-    "firmware/ui/FirmwareScreens.h": "27acfe36408cdc54115d5d53e3f483e065ed52df5c2bdab9d71edcbc8ff1d3e1",
+    "firmware/ui/FirmwareScreens.h": "7a502b31acf15ac67a4bb8cf2ee68435f9a9cf3f0840bbd47b91368b17a116cf",
     "firmware/ui/LockRenderer.h": "07a0ee1bebadfff8bb079e5cc593e83c470b96ade394111a2c959b319996ee0d",
     "firmware/ui/MenuActions.h": "962e9fa6a4037136f7aa9b8af3917041a4de7c841379c32572c475e5552b480f",
     "firmware/ui/MeshCoreMessages.h": "c5d2e5b03c98868ae4874ffdcf6e3f4463aee74cb4c4c7b52157fb9a816ada93",
@@ -39,24 +48,24 @@
     "firmware/ui/MeshiSprites.h": "d16434fc9d62257c8e0b254b9b9768a0434b4fa1853e62818e5eca72bc904abb",
     "firmware/ui/MessagesUi.h": "657e19d908f06e0984bdb7c56b6ea127cda92bde906da32ba454d8fe210b08e5",
     "firmware/ui/NuxRenderer.h": "0815892b494b3e7295167ee68bedce341194cb1f1b5e319054992bb3f1683892",
-    "firmware/ui/OledText.h": "5c0b83fb5aee1075fd4da2dbf47e1af528fad723814ff5207c18138e292d2053",
-    "firmware/ui/QuickTx.h": "0118d65d4599b42ef7ca6e3bf94398ad840fd80833eaa1630ca2df3524026af0",
+    "firmware/ui/OledText.h": "11d187a5bcdbc79372d8247da133c4ebc0692b25c754685ae30837e5e29fd4c2",
+    "firmware/ui/QuickTx.h": "f04497c7dda37697dd41e27d958c8443eddca767533f242ca5494f03f0be13dc",
     "firmware/ui/ScreenPinRenderer.h": "10c1de33d37078d0f6ea7f9556c58a37373de1320f4c29e2c59481e032358f51",
     "firmware/ui/TxProfile.h": "bfa4101acbd1ad5b47197dc75e224ac63b08588b0ae9b0e764132a645265a576",
     "firmware/ui/UiInputHints.h": "a8b00c644257485a93e234245f54deb19424a23869769fccb49808b9a9b4b2d3",
-    "firmware/display/FramebufferDisplay.h": "30904f4e0cfc9863451f071ca1520e57585ad88fe61f0cb9ab2c6e295b1622a9",
+    "firmware/display/FramebufferDisplay.h": "dfbbaed260e8daec23e7708e9883c04c487cae7da8a1d6cbe9dc26606c1bf960",
     "firmware/display/SH1106Framebuffer.h": "52c06c303b5e1721924b6dedf421868eb067ff2d89456aa985a088cb2cdc076b",
     "firmware/display/SSD1315FramebufferDisplay.h": "ec0f2030a212d53a1bd5a5c503445eb2207290a1a656eb74de9ccef6fdbcdc88",
-    "simulator/src/Simulator.cpp": "ecde9dc3fd7bb6028da25b0b261966a21ebefc9072a8e927ef0a7d5e5f93d505",
-    "simulator/src/FirmwareAdapter.h": "cb699de413c5acb04e256bb8a7d6c2b8cd0aff94a456d0ac40a17fd855f7ad48",
-    "simulator/web/Bridge.cpp": "ca0ed7e18f2a0e41281733ddbc4f348aabc70582ef9320458becf52ad2dbc2fc"
+    "simulator/src/Simulator.cpp": "f021bc12e0d5116fce360738730ae778a19804485dcbbdc153ddfb626f314e8d",
+    "simulator/src/FirmwareAdapter.h": "3335a66348d6059f4be8ece14982bf9aaecbcb85af402747804c3b949ddcf22e",
+    "simulator/web/Bridge.cpp": "1f9f40b3eddb6df8fa46b92147e0b8706f5b97959d6bf8c2ddd724abd514f328"
   },
   "shared_sources": {
     "firmware/core/ActiveDiscovery.h": "d66c907a7eed47ecc1c4083e656d2c134442a1c210e9966a7676863721081820",
     "firmware/core/DiscoveryReply.h": "6221697f40fcf00a3fd7b1d3cd3f8bf785f5f5cb332962bc256e12451f743821",
-    "firmware/core/RuntimeTelemetry.h": "c3466d44d702b4d997e0a816ee15e4018797f1733e88ce3868c40cfb33227720",
-    "firmware/ui/FirmwareScreens.h": "27acfe36408cdc54115d5d53e3f483e065ed52df5c2bdab9d71edcbc8ff1d3e1",
-    "simulator/src/Simulator.cpp": "ecde9dc3fd7bb6028da25b0b261966a21ebefc9072a8e927ef0a7d5e5f93d505"
+    "firmware/core/RuntimeTelemetry.h": "b12fd313b0351ef73a30cd2a383ea34eec527ab4da596b663547d25c07e2c10f",
+    "firmware/ui/FirmwareScreens.h": "7a502b31acf15ac67a4bb8cf2ee68435f9a9cf3f0840bbd47b91368b17a116cf",
+    "simulator/src/Simulator.cpp": "f021bc12e0d5116fce360738730ae778a19804485dcbbdc153ddfb626f314e8d"
   },
   "hardware_boundary_sources": {
     "firmware/core/MeshCoreDiscovery.h": "3b31865fb6d277dfba9c6773d6ea624ee393c7dd998293237300e98ee98fbc5a",
@@ -78,6 +87,8 @@
     "pin_value_exports": false,
     "device_access": false,
     "fixed_wasm_heap": 16777216,
-    "wasm_sha256": "9eda180df235a6ee3b29ebd8e478388148f8628e4a0cbb0888bab7359e74e685"
-  }
+    "wasm_sha256": "08a2ab8497b2b3d3d2fb106283ace88c19165a347420b55cbd8a8cc494ff2943"
+  },
+  "web_cache_token": "meshcore-119-20261203-v1",
+  "source_archive": "/downloads/meshcore-1.19/Meshis-MeshCore-1.19-RC9-dev5-Source.zip"
 }

@@ -1,8 +1,10 @@
 # Meshis – kleine Begleiter fürs Mesh.
 
-**Neu: Laufschrift für den Wio Tracker L1 Pro.** Lange Nachrichten, Absender und Repeater-Namen laufen nach einer kurzen Lesepause nach links. Kurze Texte bleiben stehen. **v0.2.0-alpha-rc8**; die bestehende PIN-Sperre bleibt erhalten. [Im Browser ausprobieren](https://meshis.nosrv.eu/simulator/?demo=scroll) · [Neue Wio-Downloads](docs/downloads/text-scroll/) · [Bedienung](docs/TEXT-SCROLL.md). Heltec bleibt **dev4 · Vorschau** mit seiner bisherigen Darstellung.
+**Neue Entwicklungsbasis: MeshCore v1.19.0.** Wio `v0.2.0-alpha-rc9` und Heltec `dev5 · Vorschau` sind öffentliche Testkandidaten. Doppelklick-Ton, Dreifachklick-Sperre, optionale PIN und Wio-Laufschrift bleiben erhalten. Geräte wurden nicht geflasht. [Migration und Prüfstand](docs/MESHCORE-1.19-MIGRATION.md) · [RC9-/dev5-Downloads](docs/downloads/meshcore-1.19/).
 
-**Vierstellige Bildschirm-PIN für Wio und Heltec.** Menü → Bildschirmsperre → PIN erstellen. Ändern/Entfernen mit bisherigem Code; Neustart erhält die Sperre. [Bedienung und Tests](docs/SCREEN-PIN.md). Heltec dev4 bleibt Vorschau; neue PIN-Hardwaretests ausstehend.
+**Neu: Laufschrift für den Wio Tracker L1 Pro.** Lange Nachrichten, Absender und Repeater-Namen laufen nach einer kurzen Lesepause nach links. Kurze Texte bleiben stehen. **v0.2.0-alpha-rc9**; die bestehende PIN-Sperre bleibt erhalten. [Im Browser ausprobieren](https://meshis.nosrv.eu/simulator/?demo=scroll) · [Neue Wio-Downloads](docs/downloads/meshcore-1.19/) · [Bedienung](docs/TEXT-SCROLL.md). Heltec bleibt **dev5 · Vorschau** mit seiner bisherigen Darstellung.
+
+**Vierstellige Bildschirm-PIN für Wio und Heltec.** Menü → Bildschirmsperre → PIN erstellen. Ändern/Entfernen mit bisherigem Code; Neustart erhält die Sperre. [Bedienung und Tests](docs/SCREEN-PIN.md). Heltec dev5 bleibt Vorschau; neue PIN-Hardwaretests ausstehend.
 
 **Aktiver Zero-Hop-Scan: Wio RC6 / Heltec dev3 (Vorschau).** [Direkt ausprobieren](https://meshis.nosrv.eu/simulator/?demo=scan) · [Bedienung und Airtime](docs/DISCOVERY.md). Expliziter Start, mindestens 30–35 Sekunden, höchstens zwei Minuten; neue Hardwaretests UNTESTED.
 
@@ -25,19 +27,19 @@ Das sind normale Textnachrichten; eine automatische Bot-Antwort wird nicht zuges
 
 Überlange Textfelder werden vollständig lesbar: Der Anfang steht zunächst 1,2 Sekunden, dann läuft der Text nach links. Empfangsalter, Signalpegel und Symbole daneben behalten ihren Platz. Neue Nachrichten und eine andere Auswahl starten den Text wieder von vorn. Empfang und GPS laufen weiter; für die Anzeige entstehen keine zusätzlichen Funkpakete.
 
-[Nachrichten und lange Repeater-Namen ausprobieren](https://meshis.nosrv.eu/simulator/?demo=scroll) · [Firmware, Mac-Simulator und Quellpaket](docs/downloads/text-scroll/) · [Prüfsummen](docs/downloads/text-scroll/SHA256SUMS).
+[Nachrichten und lange Repeater-Namen ausprobieren](https://meshis.nosrv.eu/simulator/?demo=scroll) · [Firmware, Mac-Simulator und Quellpaket](docs/downloads/meshcore-1.19/) · [Prüfsummen](docs/downloads/meshcore-1.19/SHA256SUMS).
 
 ![Wio: lange Nachricht im Simulator](docs/assets/wio-scroll-message.png)
 
 ![Wio: langer Repeater-Name im Simulator](docs/assets/wio-scroll-repeater.png)
 
-Die neue Laufschrift wurde in Software und Browser-Simulation geprüft. Der physische Test dieser Funktion steht noch aus. Heltec behält die bestehende dev4-Vorschau; es wurde kein Gerät geflasht.
+Die neue Laufschrift wurde in Software und Browser-Simulation geprüft. Der physische Test dieser Funktion steht noch aus. Heltec behält die bestehende dev5-Vorschau; es wurde kein Gerät geflasht.
 
 ## Vierstellige Bildschirm-PIN
 
 Menü → **Bildschirmsperre** → **PIN erstellen**. Vier Ziffern wählen und wiederholen; zum Ändern oder Entfernen den bisherigen Code eingeben. Auf dem Wio werden Joystick und ENTER benutzt, auf dem Heltec kurze und längere PRG-Tastendrücke. Ein Neustart erhält die gespeicherte Sperre.
 
-[PIN-Downloads und Mac-Simulatoren](docs/downloads/pin/) · [Bedienung](docs/SCREEN-PIN.md) · [Softwareprüfungen](docs/SCREEN-PIN-TEST-REPORT.json). Wio aktuell: **v0.2.0-alpha-rc8**, [Laufschrift-Downloads](docs/downloads/text-scroll/). Heltec: **dev4 · Vorschau**, R2/R8; physische Tests der neuen PIN-Funktion stehen aus. Vorherige Downloads bleiben erhalten.
+[PIN-Downloads und Mac-Simulatoren](docs/downloads/pin/) · [Bedienung](docs/SCREEN-PIN.md) · [Softwareprüfungen](docs/SCREEN-PIN-TEST-REPORT.json). Wio aktuell: **v0.2.0-alpha-rc9**, [Laufschrift-Downloads](docs/downloads/meshcore-1.19/). Heltec: **dev5 · Vorschau**, R2/R8; physische Tests der neuen PIN-Funktion stehen aus. Vorherige Downloads bleiben erhalten.
 
 ## Technik und Grenzen
 
@@ -69,7 +71,7 @@ SIM_SANITIZE=1 sh simulator/build.sh
 
 Pfeile = Joystick, Enter = Joystick-Druck, Escape = MENU. 2× Escape/MENU in 1,2 s schaltet Sound an/aus; 3× sperrt/entsperrt. Der Doppelklick wird nach Ablauf des 1200-ms-Fensters ausgeführt. Cmd+R setzt nur die Simulation zurück. Der Simulator öffnet keine Geräteschnittstelle.
 
-Firmware: Python-Umgebung mit PlatformIO 6.1.19 und pyelftools, dann `sh tools/build_firmware.sh`. Das Skript kompiliert ausschließlich und validiert BIN, UF2, echte Anwendungs-DFU, CRC und Speicherbereiche. Kein Upload-Schritt. Grundlage: MeshCore-Commit 75b04ef06def54b348400cb1b138afb6749ffd4f, S140 7.3.0 / FWID 0x0123. Abhängigkeiten mit Versionsbereichen und Compiler-Zeitstempel verhindern eine allgemeine Zusage bitidentischer Neubauten.
+Firmware: Python-Umgebung mit PlatformIO 6.1.19 und pyelftools, dann `sh tools/build_firmware.sh`. Das Skript kompiliert ausschließlich und validiert BIN, UF2, echte Anwendungs-DFU, CRC und Speicherbereiche. Kein Upload-Schritt. Grundlage: MeshCore v1.19.0, Commit a2921870ce519bc05db29e1a8aa6d717ba19624c, S140 7.3.0 / FWID 0x0123. Abhängigkeiten mit Versionsbereichen und Compiler-Zeitstempel verhindern eine allgemeine Zusage bitidentischer Neubauten.
 
 UF2-Family-ID 0xADA52840 ist keine Board-ID. Die individuelle INFO_UF2-Board-ID und installierte SoftDevice-Version wurden nicht ausgelesen. E-Ink und Pro 1W sind nicht unterstützt. Der individuelle OLED-Controller ist nicht anhand einer Panelkennzeichnung nachgewiesen.
 

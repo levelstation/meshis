@@ -1,5 +1,12 @@
 # Meshis Changelog
 
+## Unreleased — MeshCore v1.19.0 (3. Dezember 2026)
+
+- Wio-Testkandidat RC9; Heltec V4.3 OLED dev5 bleibt Vorschau.
+- Neue MeshCore-Basis `a2921870ce519bc05db29e1a8aa6d717ba19624c`, einschließlich offizieller GPS-/ACK-Korrekturen.
+- Eigene Ton-/Sperrgesten, optionale PIN und Wio-Laufschrift erhalten; PRG an die neue UI angebunden.
+- Simulator- und Buildprüfung; keine Geräte geflasht. Einzelheiten: `docs/MESHCORE-1.19-MIGRATION.md`.
+
 ## 26. November 2026 · Wio-Laufschrift
 
 v0.2.0-alpha-rc8: abgeschnittene Nachrichten, Absender, Kontakte, Menütexte und Repeater-Namen werden nach einer kurzen Lesepause nach links bewegt. Kurze Texte und benachbarte Messwerte bleiben stehen. Die Anzeige läuft ohne blockierende Wartezeiten und ohne zusätzliche Funkpakete; die vorhandene PIN-Sperre bleibt erhalten. Neue Wio-Firmware und Mac-App sowie aktualisierte Browser-Simulation mit langem Beispieltext. Heltec dev4 bleibt unverändert Vorschau. Keine Geräte geflasht; physische Tests der Laufschrift stehen aus.

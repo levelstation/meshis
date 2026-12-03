@@ -1,0 +1,11 @@
+{
+  "project": "meshis",
+  "meshcore_version": "1.19.0",
+  "tag": "companion-v1.19.0",
+  "commit": "a2921870ce519bc05db29e1a8aa6d717ba19624c",
+  "previous_commit": "75b04ef06def54b348400cb1b138afb6749ffd4f",
+  "wio_version": "v0.2.0-alpha-rc9",
+  "heltec_version": "v0.2.0-heltec-dev5",
+  "heltec_status": "PREVIEW",
+  "hardware_flashed": false
+}

@@ -1,6 +1,16 @@
+# MeshCore 1.19.0 · aktueller Simulatorstand
+
+3. Dezember 2026: Heltec dev5 · PREVIEW. Neu aus den gemeinsamen UI-Quellen kompiliert. 29 aktuelle Prüfgruppen für dieses Projekt bestanden; native/WASM-Vergleiche, PIN, Ton-/Sperrgesten und Wio-Laufschrift eingeschlossen. Funk, GPS und Speicher bleiben simuliert. Keine Geräteverbindung, keine Hardware geflasht; physische Tests stehen aus. Der vollständige MeshCore-Funkstack läuft nicht im Browser.
+
+[Migration und Prüfstand](../../MESHCORE-1.19-MIGRATION.md) · [Build-Provenienz](BUILD-MANIFEST.json). Historische Prüfungen unten beziehen sich auf ihren angegebenen Stand.
+
+---
+
 # Heltec Browser-Vorschau – Testbericht
 
-Status: VORSCHAU · 0.2.0-heltec-dev4 · 26. November 2026.
+Status: VORSCHAU · 0.2.0-heltec-dev5 · 3. Dezember 2026.
+
+MeshCore-Referenz: companion-v1.19.0 (`a2921870ce519bc05db29e1a8aa6d717ba19624c`). Funk, GPS und Speicherung sind im Simulator ersetzt; die eigentliche Firmware wird getrennt gebaut.
 
 Native und WebAssembly verwenden denselben C++-Simulatoradapter, Menücode, PRG-Automaten, Telemetrieansichten und Framebuffer. PASS: 3297 Vergleiche von jeweils 1024 Pixelbytes und elf Zustandswerten, alle Menüs, Events, Vorlagen und Sperrzustände. Fester WASM-Heap: 16 MiB.
 

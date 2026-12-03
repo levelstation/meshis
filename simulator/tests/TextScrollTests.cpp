@@ -87,7 +87,9 @@ int runTextScrollTests(const std::string& output){try{
  GlyphOracle dimensions;const int recentWidth=128-dimensions.width("42s")-1;
  {
   Simulator sim;sim.setSimRecentName(name.c_str());sim.goToPage(page("Recent adverts"));
-  const auto age=crop(sim.buffer(),recentWidth,20,128-recentWidth,8);verifyMotion(sim,name,20,recentWidth,output,"recent-name");check(crop(sim.buffer(),recentWidth,20,128-recentWidth,8)==age,"Moving a repeater name never overwrites the adjacent reception-age column");
+  const uint32_t started=sim.utc();verifyMotion(sim,name,20,recentWidth,output,"recent-name");
+  const std::string age=std::to_string(42+sim.utc()-started)+"s";
+  check(crop(sim.buffer(),recentWidth,20,128-recentWidth,8)==dimensions.text(age,20,128-recentWidth,0),"Moving a repeater name preserves the independently advancing reception-age column");
   sim.setSimRecentName("SHORT NAME");const auto shortText=row(sim,20,recentWidth);sim.advance(5000);check(row(sim,20,recentWidth)==shortText,"Fitting text remains stationary");
   sim.setSimRecentName(name.c_str());sim.render();sim.advance(1600);check(offsetOf(row(sim,20,recentWidth),name,20,recentWidth)>0,"Long field resumes movement");
   sim.goToPage(page("Radio"));sim.advance(500);sim.goToPage(page("Recent adverts"));check(offsetOf(row(sim,20,recentWidth),name,20,recentWidth)==0,"Changing views restarts the long field at its beginning");

@@ -1,3 +1,11 @@
+# MeshCore 1.19.0 · aktueller Simulatorstand
+
+3. Dezember 2026: Wio RC9. Neu aus den gemeinsamen UI-Quellen kompiliert. 29 aktuelle Prüfgruppen für dieses Projekt bestanden; native/WASM-Vergleiche, PIN, Ton-/Sperrgesten und Wio-Laufschrift eingeschlossen. Funk, GPS und Speicher bleiben simuliert. Keine Geräteverbindung, keine Hardware geflasht; physische Tests stehen aus. Der vollständige MeshCore-Funkstack läuft nicht im Browser.
+
+[Migration und Prüfstand](../MESHCORE-1.19-MIGRATION.md) · [Build-Provenienz](BUILD-MANIFEST.json). Historische Prüfungen unten beziehen sich auf ihren angegebenen Stand.
+
+---
+
 # Browser-Simulation · PIN-Version
 
 26. November 2026. Wio Tracker L1 Pro, 128 × 64 Pixel, 1024-Byte-Framebuffer.

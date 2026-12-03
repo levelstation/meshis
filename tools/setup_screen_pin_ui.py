@@ -32,6 +32,14 @@ PAIRS = [
 ]
 
 def main():
+    integrated=ROOT/'upstream/src/helpers/ui/companion-new/UITask.cpp'
+    if integrated.exists():
+        mode=sys.argv[1] if len(sys.argv)==2 else ''
+        if mode=='apply':
+            assert 'ScreenPinRenderer.h' in integrated.read_text(),'Integrated v1.19 feature missing'
+            print('Feature is part of the pinned v1.19 overlay; no separate apply needed.')
+            return
+        raise SystemExit('v1.19 features are owned by the combined overlay; use setup_firmware.py or setup_heltec.py. No source changed.')
     mode = sys.argv[1] if len(sys.argv) == 2 else ''
     if mode not in ('strip', 'apply'):
         raise SystemExit('Choose strip or apply')

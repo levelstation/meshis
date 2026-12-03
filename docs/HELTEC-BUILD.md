@@ -41,7 +41,7 @@ sh tools/build_heltec.sh r8
 
 `setup_heltec.py` bereitet einen getrennten, festgelegten MeshCore-Checkout vor und wendet nachvollziehbare additive Patches an. Vorhandene abweichende Quellen werden nicht zurückgesetzt. Es werden nur Kompilierung und Offline-Imageprüfung aufgerufen, keine Geräteports und kein Upload.
 
-MeshCore-Pin: `75b04ef06def54b348400cb1b138afb6749ffd4f`; ESP32-Plattform: `platformio/espressif32@6.11.0`; RadioLib-Pin: `6d8934836678d8894e3d556550475b37dce3e2b6`. Weitere Bibliotheksversionen folgen dem gepinnten MeshCore-Projekt und dessen Bereichsangaben. Zum bytegleichen Wiederaufbau müssen auch aufgelöste Paketstände und Toolchains archiviert werden; Bitidentität auf einem beliebigen Mac wird nicht behauptet. Das Manifest identifiziert die tatsächlich getesteten Artefakte per SHA256.
+MeshCore-Pin: `a2921870ce519bc05db29e1a8aa6d717ba19624c` (MeshCore v1.19.0); ESP32-Plattform: `platformio/espressif32@6.11.0`; RadioLib: `7.8.1`. Weitere Bibliotheksversionen folgen dem gepinnten MeshCore-Projekt und dessen Bereichsangaben. Zum bytegleichen Wiederaufbau müssen auch aufgelöste Paketstände und Toolchains archiviert werden; Bitidentität auf einem beliebigen Mac wird nicht behauptet. Das Manifest identifiziert die tatsächlich getesteten Artefakte per SHA256.
 
 Die Offlineprüfung kontrolliert ESP32-S3-Chip-ID, Image-Prüfsumme/Hash, Partitionstabellen-MD5, Überschneidungen, 16-MiB-Adressgrenze sowie Platz in beiden 6,25-MiB-Anwendungs-Slots. Sie beweist weder das Speicherlayout des physischen Geräts noch Bootloader-Kompatibilität. Es werden keine Upload- oder Formatierungsanweisungen bereitgestellt.
 

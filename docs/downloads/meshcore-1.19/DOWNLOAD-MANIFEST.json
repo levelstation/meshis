@@ -1,0 +1,57 @@
+{
+  "project": "meshis",
+  "upstream": {
+    "tag": "companion-v1.19.0",
+    "commit": "a2921870ce519bc05db29e1a8aa6d717ba19624c"
+  },
+  "cache_token": "meshcore-119-20261203-v1",
+  "hardware_tested": false,
+  "hardware_flashed": false,
+  "heltec_status": "PREVIEW",
+  "files": {
+    "Meshis-Heltec-MeshCore-1.19-dev5-R2.bin": {
+      "bytes": 1738160,
+      "sha256": "1ba38ccaef83b8564dd6ab93e3e943dc9515965f2a229e73dae8dafd4d35d7d3"
+    },
+    "Meshis-Heltec-MeshCore-1.19-dev5-R8.bin": {
+      "bytes": 1715184,
+      "sha256": "b18bd86f6c68ebf5026d744458c2e459279dd050e311474d4f85970c2a87ef44"
+    },
+    "Meshis-Heltec-MeshCore-1.19-dev5-macOS-arm64.zip": {
+      "bytes": 190012,
+      "sha256": "7af0e6936afdd219ff8d14b59b96af5c530b82a62938c1eb2c6dada5bec0bf51"
+    },
+    "Meshis-MeshCore-1.19-RC9-dev5-Source.zip": {
+      "bytes": 352933,
+      "sha256": "4ca201f9dfc478dbb9efb5f774bc57366ab8dc1f158ee901825624e09ac0fc5b"
+    },
+    "Meshis-Wio-MeshCore-1.19-RC9-DFU.zip": {
+      "bytes": 506367,
+      "sha256": "c8867064e66e9130717d91ad4477687c29ccd30fbf1b42c57a7ca8be3c8e7c62"
+    },
+    "Meshis-Wio-MeshCore-1.19-RC9-macOS-arm64.zip": {
+      "bytes": 191873,
+      "sha256": "f44f986334f28dbd7b4929fb590b763c9316bfe4caef386b6f644cc77c6a5fbe"
+    },
+    "Meshis-Wio-MeshCore-1.19-RC9.bin": {
+      "bytes": 505564,
+      "sha256": "ac67bcd8e9b810c7b96592e838debacdd825cbf0eb6670154ac5ca3f635f1d8b"
+    },
+    "Meshis-Wio-MeshCore-1.19-RC9.uf2": {
+      "bytes": 1011200,
+      "sha256": "988fc0fba5a615246b42379bdc0ec6596b5ed6a5e6cb61bbddce4902db08fcd2"
+    },
+    "README.md": {
+      "bytes": 1060,
+      "sha256": "e2d9a42f1d0dfea8b46fc5f2ab965b2a76893584ba0ca44676967c24e2306183"
+    },
+    "TEST-REPORT.json": {
+      "bytes": 1395,
+      "sha256": "7f5cf8daa824acb403895871a514d8fc47313a30c3936cc4baf93c293c9b3108"
+    },
+    "UPSTREAM.json": {
+      "bytes": 347,
+      "sha256": "91528ae0bf6e0e5f3fc184af972d3cca3f9a882e8fef711874f9f836951f82f6"
+    }
+  }
+}

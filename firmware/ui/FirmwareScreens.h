@@ -11,6 +11,30 @@
 #include "ActiveDiscovery.h"
 #endif
 #endif
+#if ENV_INCLUDE_GPS == 1 && defined(MESHIS_MESHCORE_119)
+// exact period with the largest unit that divides it: "30s", "5m", "2h"
+static void formatGpsPeriod(char* buf, size_t size, uint32_t seconds) {
+  if (seconds % 3600 == 0) {
+    snprintf(buf, size, "%luh", (unsigned long)(seconds / 3600));
+  } else if (seconds % 60 == 0) {
+    snprintf(buf, size, "%lum", (unsigned long)(seconds / 60));
+  } else {
+    snprintf(buf, size, "%lus", (unsigned long)seconds);
+  }
+}
+
+// age of the last fix, rounded down to a single unit: "45s", "12m", "3h"
+static void formatFixAge(char* buf, size_t size, uint32_t seconds) {
+  if (seconds < 60) {
+    snprintf(buf, size, "%lus", (unsigned long)seconds);
+  } else if (seconds < 3600) {
+    snprintf(buf, size, "%lum", (unsigned long)(seconds / 60));
+  } else {
+    snprintf(buf, size, "%luh", (unsigned long)(seconds / 3600));
+  }
+}
+#endif
+
 class SplashScreen : public UIScreen {
   UITask* _task;
 #if defined(MESHIS_BOARD)
@@ -198,7 +222,7 @@ class HomeScreen : public UIScreen {
     return order[index%(Count-1)];
   }
 #endif
-  AdvertPath recent[UI_RECENT_LIST_SIZE];
+  AdvertPath recent[UI_RECENT_LIST_SIZE] = {};
 #if UI_DISCOVER_SCREEN
   DiscoveredNode discovered[DISCOVERED_NODES_TABLE_SIZE]; // not circular, latest discovered nodes are not kept
   uint32_t disc_node_req_tag = 0;
@@ -354,6 +378,15 @@ public:
   HomeScreen(UITask* task, mesh::RTCClock* rtc, SensorManager* sensors, NodePrefs* node_prefs)
      : _task(task), _rtc(rtc), _sensors(sensors), _node_prefs(node_prefs), _page(0),
        _shutdown_init(false), sensors_lpp(200) {  }
+
+  // v1.19 delivers recent contacts through the UI listener, not MyMesh getters.
+  void addToRecents(ContactInfo& contact) {
+    // Newest observation stays visible first, with fixed bounded storage.
+    for(unsigned i=UI_RECENT_LIST_SIZE-1;i>0;--i)recent[i]=recent[i-1];
+    auto& item=recent[0];
+    snprintf(item.name,sizeof(item.name),"%.31s",contact.name);
+    item.recv_timestamp=_rtc->getCurrentTime();
+  }
 
 #if UI_DISCOVER_SCREEN
   bool sendDiscoverRequest() {
@@ -589,7 +622,9 @@ display.drawTextEllipsized(0,42,128,meshis::inputHint("Enter: umschalten","PRG h
         chargeStatus==meshis::ChargeStatus::Invalid?"Charge invalid":"Not charging";
       display.setCursor(0,52);display.print(charge);
     } else if (_page == HomePage::RECENT) {
+#if !defined(MESHIS_MESHCORE_119)
       the_mesh.getRecentlyHeard(recent, UI_RECENT_LIST_SIZE);
+#endif
       display.setColor(UIColor::primary_txt);
       int y = 20;
       for (int i = 0; i < UI_RECENT_LIST_SIZE; i++, y += 11) {
@@ -661,6 +696,67 @@ display.drawTextEllipsized(0,42,128,meshis::inputHint("Enter: umschalten","PRG h
       display.drawTextCentered(display.width() / 2, 64 - 11, "advert: " PRESS_LABEL);
 #if ENV_INCLUDE_GPS == 1
     } else if (_page == HomePage::GPS) {
+#if defined(MESHIS_MESHCORE_119)
+      LocationProvider* nmea = sensors.getLocationProvider();
+      char buf[50];
+      int y = 18;
+      bool gps_state = _task->getGPSState();
+      bool hw_gps_state = nmea != NULL && nmea->isHardwareEnabled();
+      uint32_t period = nmea != NULL ? nmea->getGpsPeriod() : 0;
+      char fix_buf[12] = "";
+      bool hasFix = false;
+      if (nmea != NULL) {
+        uint32_t fix_age = nmea->getLastFixAge();
+        if (fix_age == UINT32_MAX) {
+          strcpy(fix_buf, "no fix");
+        } else {
+          formatFixAge(fix_buf, sizeof(fix_buf), fix_age);
+          hasFix = true;
+        }
+      }
+      if (nmea != NULL && nmea->hasHardwareEnableState() && gps_state != hw_gps_state) {
+        strcpy(buf, gps_state ? "gps off(hw)" : "gps off(sw)");
+      } else if (!gps_state) {
+        strcpy(buf, "gps off");
+      } else if (period == 0) {
+        strcpy(buf, "gps on");
+      } else {
+        char per[12];
+        formatGpsPeriod(per, sizeof(per), period);
+        snprintf(buf, sizeof(buf), "%s (%s)", nmea != NULL && nmea->isActive() ? "active" : "sleep", per);
+      }
+      display.setColor(UIColor::primary_txt);
+      display.drawTextLeftAlign(0, y, buf);
+      if (nmea == NULL) {
+        y = y + 12;
+        display.setColor(UIColor::secondary_txt);
+        display.drawTextLeftAlign(0, y, "Can't access GPS");
+      } else {
+        display.setColor(UIColor::primary_txt);
+        display.drawTextEllipsized(64,y,display.width()-64,fix_buf);
+        y = y + 12;
+        display.setColor(UIColor::secondary_txt);
+        display.drawTextLeftAlign(0, y, "sat");
+        display.setColor(UIColor::primary_txt);
+        snprintf(buf,sizeof(buf), "%ld", nmea->satellitesCount());
+        display.drawTextEllipsized(28,y,display.width()-28,buf);
+        if (!hasFix) return 5000;
+        y = y + 12;
+        display.setColor(UIColor::secondary_txt);
+        display.drawTextLeftAlign(0, y, "pos");
+        display.setColor(UIColor::primary_txt);
+        sprintf(buf, "%.4f %.4f",
+          nmea->getLatitude()/1000000., nmea->getLongitude()/1000000.);
+        display.drawTextEllipsized(28,y,display.width()-28,buf);
+        y = y + 12;
+        display.setColor(UIColor::secondary_txt);
+        display.drawTextLeftAlign(0, y, "alt");
+        display.setColor(UIColor::primary_txt);
+        sprintf(buf, "%.2f", nmea->getAltitude()/1000.);
+        display.drawTextEllipsized(28,y,display.width()-28,buf);
+        y = y + 12;
+      }
+#else
       LocationProvider* nmea = sensors.getLocationProvider();
       char buf[50];
       int y = 18;
@@ -693,6 +789,7 @@ display.drawTextEllipsized(0,42,128,meshis::inputHint("Enter: umschalten","PRG h
         display.drawTextEllipsized(28,y,display.width()-28,buf);
         y = y + 12;
         display.setColor(UIColor::secondary_txt);
+        if(!nmea->isValid())return 1000;
         display.drawTextLeftAlign(0, y, "pos");
         display.setColor(UIColor::primary_txt);
         sprintf(buf, "%.4f %.4f",
@@ -706,6 +803,7 @@ display.drawTextEllipsized(0,42,128,meshis::inputHint("Enter: umschalten","PRG h
         display.drawTextEllipsized(28,y,display.width()-28,buf);
         y = y + 12;
       }
+#endif
 #endif
 #if UI_SENSORS_PAGE == 1
     } else if (_page == HomePage::SENSORS) {
@@ -973,7 +1071,11 @@ display.drawTextEllipsized(0,42,128,meshis::inputHint("Enter: umschalten","PRG h
     }
     if (c == KEY_ENTER && _page == HomePage::ADVERT) {
       _task->notify(UIEventType::ack);
+#if defined(MESHIS_MESHCORE_119)
+      if (_task->sendAdvert()) {
+#else
       if (the_mesh.advert()) {
+#endif
         _task->showAlert("Advert sent!", 1000);
       } else {
         _task->showAlert("Advert failed..", 1000);
@@ -982,7 +1084,11 @@ display.drawTextEllipsized(0,42,128,meshis::inputHint("Enter: umschalten","PRG h
     }
 #if ENV_INCLUDE_GPS == 1
     if (c == KEY_ENTER && _page == HomePage::GPS) {
+#if defined(MESHIS_MESHCORE_119)
+      if(_node_prefs->ui_gps_action==1)_task->triggerGPS();else _task->toggleGPS();
+#else
       _task->toggleGPS();
+#endif
       return true;
     }
 #endif
